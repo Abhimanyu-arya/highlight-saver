@@ -1,0 +1,33 @@
+mark.hs-mark {
+  background: #fff176 !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border-radius: 2px;
+}
+
+#hs-save-btn {
+  position: absolute;
+  z-index: 2147483647;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font: 600 12px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+#hs-save-btn:hover { background: #444; }
+
+#hs-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font: 13px system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}

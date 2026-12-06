@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Highlight Saver</h1>
+    <div class="tabs">
+      <button id="tab-page" class="active">This page</button>
+      <button id="tab-all">All</button>
+    </div>
+    <input id="search" type="search" placeholder="Search highlights…">
+  </header>
+
+  <main id="list"></main>
+
+  <footer>
+    <span id="count"></span>
+    <button id="export">Export as Markdown</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
