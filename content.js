@@ -12,8 +12,20 @@
   const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "INPUT", "SELECT"]);
   let saveBtn = null;
 
+  // When the extension is reloaded or updated, scripts already running in open
+  // tabs lose their connection to it and every chrome.* call throws
+  // "Extension context invalidated". This tells us whether we're still connected.
+  const isAlive = () => {
+    try {
+      return Boolean(chrome.runtime && chrome.runtime.id);
+    } catch {
+      return false;
+    }
+  };
+
   // ---------- storage helpers ----------
   async function getHighlights() {
+    if (!isAlive()) throw new Error("context-invalidated");
     const { highlights = [] } = await chrome.storage.local.get("highlights");
     return highlights;
   }
@@ -120,7 +132,12 @@
       title: document.title || pageUrl(),
       createdAt: Date.now()
     };
-    await addHighlight(h);
+    try {
+      await addHighlight(h);
+    } catch {
+      toast("Highlight Saver was updated. Refresh this page to save highlights.");
+      return;
+    }
     sel.removeAllRanges();
     paintHighlight(h);
     toast("Highlight saved");
@@ -153,6 +170,7 @@
   document.addEventListener("mouseup", (e) => {
     if (e.target.closest && e.target.closest("#hs-save-btn")) return;
     setTimeout(() => {
+      if (!isAlive()) return; // stale script after an extension reload
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed || !sel.toString().trim()) {
         hideButton();
@@ -201,7 +219,13 @@
 
   // ---------- restore on load ----------
   async function restore() {
-    const mine = (await getHighlights()).filter((h) => h.url === pageUrl());
+    let all;
+    try {
+      all = await getHighlights();
+    } catch {
+      return; // extension was reloaded; nothing to restore from this old script
+    }
+    const mine = all.filter((h) => h.url === pageUrl());
     const missing = mine.filter((h) => !paintHighlight(h));
     // Pages that load content late get one more try.
     if (missing.length) setTimeout(() => missing.forEach(paintHighlight), 2000);

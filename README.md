@@ -4,7 +4,7 @@
 
 A Chrome extension that lets you highlight text on any web page, saves it together with the page link, and lets you browse, search and export everything you've saved.
 
-<!-- Add a screenshot or GIF here, e.g. ![Highlight Saver in action](docs/screenshot.png) -->
+![Highlight Saver showing a saved highlight on a Wikipedia page and in the popup](docs/screenshot.png)
 
 ## Features
 
